@@ -90,7 +90,12 @@ build/
 .pytest_cache/
 ```
 
-Готовые шаблоны лежат в `templates/`: `gitignore-esp32`, `gitignore-python`, `gitignore-web`.
+Готовые шаблоны находятся по следующим путям:
+
+- `templates/gitignore-esp32`
+- `templates/gitignore-python`
+- `templates/gitignore-web`
+- `templates/README-template.md`
 
 ## 4. Проверка на утечку ключей и секретов
 
