@@ -1,0 +1,34 @@
+# macOS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+config.local.*
+settings.local.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.bak
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+htmlcov/
+.coverage
+dist/
+build/
+*.egg-info/
