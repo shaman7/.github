@@ -1,22 +1,36 @@
 # shaman7/.github
 
-Служебный репозиторий с единым стандартом оформления проектов `shaman7` и инструкциями для ИИ-агентов.
+Единый стандарт разработки, оформления и сопровождения проектов владельца `shaman7`. Репозиторий содержит инструкции для ИИ-агентов и повторно используемые шаблоны.
 
-## Файлы
+## Состав
 
-- [`AGENTS.md`](AGENTS.md) — стандарт работы с репозиториями: создание через `gh`, структура папок по типам проектов, правила `.gitignore`, проверка на секреты, коммиты и ветки.
-- [`templates/gitignore-esp32`](templates/gitignore-esp32) — `.gitignore` для PlatformIO / ESP32 / ESP8266.
-- [`templates/gitignore-python`](templates/gitignore-python) — `.gitignore` для Python (PySide6 / CLI / FastAPI).
-- [`templates/gitignore-web`](templates/gitignore-web) — `.gitignore` для однофайловых веб-интерфейсов (HTML / CSS / JS / PWA).
-- [`templates/README-template.md`](templates/README-template.md) — универсальный шаблон `README.md`.
+- [`AGENTS.md`](AGENTS.md) — правила работы с GitHub и `gh` CLI, эталонные структуры ESP32/PlatformIO, Python и Web, защита секретов, Conventional Commits и безопасные изменения.
+- [`templates/gitignore-esp32`](templates/gitignore-esp32) — исключения для ESP32 / ESP8266 / PlatformIO.
+- [`templates/gitignore-python`](templates/gitignore-python) — исключения для Python, виртуальных окружений и инструментов разработки.
+- [`templates/gitignore-web`](templates/gitignore-web) — исключения для HTML / CSS / JS и веб-сборок.
+- [`templates/README-template.md`](templates/README-template.md) — заготовка README для новых проектов.
 
-## Как использовать
+## Быстрое применение
 
-1. В новом проекте скопируй `AGENTS.md` в корень и выбери нужный `.gitignore`:
+Скопируй подходящий шаблон в корень нового проекта под именем `.gitignore`:
 
-   ```bash
-   cp AGENTS.md /path/to/new-project/
-   cp templates/gitignore-python /path/to/new-project/.gitignore
-   ```
+```bash
+# ESP32 / PlatformIO
+curl -fsSL https://raw.githubusercontent.com/shaman7/.github/main/templates/gitignore-esp32 -o .gitignore
 
-2. При аудите существующего репозитория ссылайся на `shaman7/.github/AGENTS.md` как на эталон.
+# Python
+curl -fsSL https://raw.githubusercontent.com/shaman7/.github/main/templates/gitignore-python -o .gitignore
+
+# Web
+curl -fsSL https://raw.githubusercontent.com/shaman7/.github/main/templates/gitignore-web -o .gitignore
+```
+
+Скопируй [шаблон README](templates/README-template.md), заполни разделы под проект и проверь, что в репозитории нет реальных секретов.
+
+## Базовые принципы
+
+1. Сначала структура проекта и `.gitignore`, затем первый коммит.
+2. Новые репозитории по умолчанию приватные; публичная публикация — только по явному решению владельца.
+3. Секреты и локальные конфиги не попадают в Git.
+4. Значимые изменения выполняются в отдельных ветках и оформляются Conventional Commits.
+5. Перед удалением, перезаписью, force push или сменой видимости требуется явное подтверждение.

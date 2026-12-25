@@ -1,0 +1,25 @@
+# macOS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+config.local.*
+settings.local.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.bak
+
+# Web dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+.next/
+.nuxt/
+.cache/

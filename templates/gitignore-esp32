@@ -1,20 +1,24 @@
-# OS / editors
+# macOS / IDE
 .DS_Store
 .vscode/
 .idea/
 
-# Secrets
+# Local secrets and configuration
 .env
 .env.*
+!.env.example
 secrets.h
 include/secrets.h
 src/secrets.h
 config.local.*
+settings.local.*
 *.pem
 *.key
+*.p12
+*.pfx
 *.bak
 
-# PlatformIO build output
+# PlatformIO
 .pio/
 .pioenvs/
 .piolibdeps/
