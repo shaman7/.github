@@ -1,0 +1,50 @@
+name: Inspect repository archive
+
+on:
+  push:
+    paths:
+      - "shaman7-github.zip"
+      - ".github/workflows/inspect-archive.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Safely inspect ZIP
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import hashlib, json
+          archive = Path("shaman7-github.zip")
+          root = Path("archive-inspection")
+          root.mkdir()
+          manifest = []
+          with ZipFile(archive) as z:
+              for info in z.infolist():
+                  name = Path(info.filename)
+                  if name.is_absolute() or ".." in name.parts or info.is_dir():
+                      raise SystemExit(f"Unsafe or unexpected ZIP entry: {info.filename}")
+                  data = z.read(info)
+                  target = root / name
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(data)
+                  manifest.append({"path": info.filename, "size": len(data),
+                                   "sha256": hashlib.sha256(data).hexdigest()})
+                  if target.suffix.lower() in {".md", ".txt"} or target.name.startswith("gitignore-"):
+                      print("\\n" + "=" * 80 + "\\nFILE: " + info.filename + "\\n" + "=" * 80)
+                      print(data.decode("utf-8", errors="replace"))
+          (root / "ARCHIVE-MANIFEST.json").write_text(
+              json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shaman7-github-archive-inspection
+          path: archive-inspection/
+          retention-days: 7
