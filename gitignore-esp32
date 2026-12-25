@@ -1,0 +1,20 @@
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+secrets.h
+include/secrets.h
+src/secrets.h
+config.local.*
+*.pem
+*.key
+*.bak
+
+# PlatformIO build output
+.pio/
+.pioenvs/
+.piolibdeps/
