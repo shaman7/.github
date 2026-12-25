@@ -1,4 +1,5 @@
 # OS / editors
+._*
 .DS_Store
 .vscode/
 .idea/
@@ -13,6 +14,7 @@ config.local.*
 *.pem
 *.key
 *.bak
+*.bak2
 
 # PlatformIO build output
 .pio/
