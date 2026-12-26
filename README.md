@@ -4,7 +4,8 @@
 
 ## Файлы
 
-- [`AGENTS.md`](AGENTS.md) — стандарт работы с репозиториями: создание через `gh`, структура папок по типам проектов, правила `.gitignore`, проверка на секреты, коммиты и ветки.
+- [`AGENTS.md`](AGENTS.md) — стандарт работы с репозиториями: структура по типам проектов, `.gitignore`, защита секретов, Conventional Commits, паспорт проекта, версии, SHA-256, статусы проверок и правила витрины.
+- [`CHANGELOG.md`](CHANGELOG.md) — история изменений самого стандарта.
 - [`templates/gitignore-esp32`](templates/gitignore-esp32) — `.gitignore` для PlatformIO / ESP32 / ESP8266.
 - [`templates/gitignore-python`](templates/gitignore-python) — `.gitignore` для Python (PySide6 / CLI / FastAPI).
 - [`templates/gitignore-web`](templates/gitignore-web) — `.gitignore` для однофайловых веб-интерфейсов (HTML / CSS / JS / PWA).
